@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstanbul Hurdacı — Güncel Hurda Fiyatları ve 2. El Çıkma Yapı Malzemeleri</title>
+<meta name="description" content="İstanbul'da bakır, demir, alüminyum ve sarı hurda alımı. Güncel hurda fiyatları, hassas tartı, nakit ödeme. 2. el çıkma kombi, kapı, parke, petek.">
+<style>
+:root{
+  --ink:#14110f; --coal:#1d1916; --steel:#2a2521; --line:#3a332d;
+  --paper:#f4efe8; --card:#fffaf3; --mute:#8b8076; --text:#2b2520;
+  --copper:#c8622d; --copper-d:#a34a1c; --brass:#e0a93b; --green:#1f9d57;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--paper);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.sub{color:var(--mute);max-width:620px;margin-top:10px}
+section{padding:72px 0;scroll-margin-top:60px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.15s;font-family:inherit}
+.wa-ic{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+.btn-p{background:var(--copper);color:#fff}.btn-p:hover{background:var(--copper-d)}
+.btn-g{border-color:#fff3;color:#fff}.btn-g:hover{border-color:#fff}
+.btn-w{background:var(--green);color:#fff}.btn-w:hover{filter:brightness(1.1)}
+
+/* üst şerit + menü */
+.topbar{background:var(--ink);color:#cfc5ba;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar b{color:var(--brass)}
+header{background:var(--coal);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+.logo span{color:var(--copper)}
+.logo svg{width:36px;height:36px}
+nav{display:flex;gap:22px;font-size:14.5px;font-weight:600}
+nav a{color:#d9cfc4}nav a:hover{color:var(--brass)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{background:
+  linear-gradient(90deg,#14110ff2 0%,#14110fd9 38%,#14110f8c 70%,#14110f73 100%),
+  linear-gradient(0deg,#14110f 0%,transparent 30%),
+  url(images/hero.jpg) center/cover no-repeat,
+  var(--coal);color:#fff;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,60px);font-weight:900;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero p{color:#cfc5ba;font-size:18px;max-width:540px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.badges{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#cfc5ba}
+.badges div::before{content:"✓";color:var(--brass);font-weight:900;margin-right:7px}
+.ticker{background:var(--steel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ticker h3{font-size:14px;color:#cfc5ba;font-weight:600;display:flex;justify-content:space-between;margin-bottom:8px}
+.ticker h3 small{color:var(--brass)}
+.ticker li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);list-style:none;font-size:16px}
+.ticker li:last-child{border:0}
+.ticker li b{font-variant-numeric:tabular-nums;color:#fff}
+.ticker li span{color:#cfc5ba}
+.ticker a{display:block;text-align:center;margin-top:12px;color:var(--brass);font-weight:700;font-size:14px}
+
+/* fiyatlar */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 15px;border-radius:999px;border:1.5px solid #d9cdbf;background:transparent;font-weight:600;font-size:14px;cursor:pointer;color:var(--text);font-family:inherit}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price-layout{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.table-card{background:var(--card);border:1px solid #e6dccf;border-radius:14px;overflow:hidden}
+.table-tools{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e6dccf;flex-wrap:wrap;align-items:center}
+.table-tools input{padding:9px 13px;border:1.5px solid #d9cdbf;border-radius:8px;font-size:14px;min-width:200px;background:#fff;font-family:inherit}
+.updated{font-size:13px;color:var(--mute)}
+.updated b{color:var(--green)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);text-align:left;padding:12px 18px;background:#f8f1e6}
+td{padding:14px 18px;border-top:1px solid #efe6d9;font-size:15.5px}
+td:last-child,th:last-child{text-align:right}
+td .cat{font-size:12px;color:var(--mute);display:block}
+td.fiyat{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.fiyat small{font-weight:600;color:var(--mute)}
+.note{font-size:13.5px;font-weight:700;color:var(--text);padding:14px 18px;border-top:1px solid #efe6d9;background:#f8f1e6}
+.calc{background:var(--coal);color:#fff;border-radius:14px;padding:24px;position:sticky;top:88px}
+.calc h3{font-size:20px;margin-bottom:4px}
+.calc p{font-size:13.5px;color:#cfc5ba;margin-bottom:16px}
+.calc label{font-size:13px;color:#cfc5ba;display:block;margin:12px 0 6px}
+.calc select,.calc input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--steel);color:#fff;font-size:15px;font-family:inherit}
+.result{margin:18px 0;padding:16px;border-radius:10px;background:#c8622d22;border:1px solid #c8622d66}
+.result small{color:#cfc5ba;display:block;font-size:12.5px}
+.result b{font-size:30px;font-variant-numeric:tabular-nums}
+.calc .btn{width:100%;justify-content:center}
+
+/* hurda çeşitleri */
+.dark{background:var(--coal);color:#fff}
+.dark .sub{color:#b7ab9f}
+.grid{display:grid;gap:18px;margin-top:34px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.metal{background:var(--steel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.15s}
+.metal:hover{border-color:var(--copper);transform:translateY(-3px)}
+.metal img{width:100%;height:150px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.metal-body{padding:18px 20px 20px}
+.metal h3{font-size:18px;margin-bottom:6px}
+.metal p{font-size:14px;color:#b7ab9f}
+
+/* çıkma */
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.prod{background:var(--card);border:1px solid #e6dccf;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:.15s}
+.prod:hover{border-color:var(--copper);transform:translateY(-3px)}
+.prod-img{height:140px;background:#2a2521}.prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-img.sigdir{background:#ece6d9}.prod-img.sigdir img{object-fit:contain}
+.prod-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod-body h3{font-size:15px;line-height:1.25}
+.prod-body p{font-size:13px;color:var(--mute);flex:1;line-height:1.4}
+.tag{align-self:flex-start;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e9dcc9;color:#6b5b48;text-transform:uppercase;letter-spacing:.06em}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:13px}
+.prod-foot b{font-size:14px}
+.prod-foot span{color:var(--green);font-weight:700}
+
+/* söküm + hakkımızda */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split img{width:100%;height:100%;max-height:460px;min-height:300px;object-fit:cover;border-radius:14px;display:block}
+.split .sub+.sub{margin-top:14px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 16px}
+.checks li{background:var(--steel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:#b7ab9f}
+.checks b{display:block;color:#fff;font-size:15.5px;margin-bottom:3px}
+.fine{font-size:13.5px;color:#b7ab9f;margin-bottom:18px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.values div{background:var(--card);border:1px solid #e6dccf;border-radius:10px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.values b{display:block;color:var(--text);font-size:15.5px;margin-bottom:3px}
+
+/* iletişim */
+.contact{margin-top:34px}
+.info{background:var(--steel);border:1px solid var(--line);border-radius:14px;padding:6px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 26px;margin:0}
+.info li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex:1}
+.info li{border-bottom:0}
+.info li span{font-size:22px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--coal);border:1px solid var(--line)}
+.info small{display:block;color:#b7ab9f;font-size:13px}
+.info b{font-size:17px}
+footer{background:var(--ink);color:#8b8076;font-size:13.5px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:18px;bottom:18px;z-index:60;background:var(--green);color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 8px 24px #0005}
+
+@media(max-width:900px){
+  .hero-grid,.price-layout,.info,.split{grid-template-columns:1fr}
+  #hakkimizda img{order:-1}
+  .g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}
+  .calc{position:static}
+  nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--coal);flex-direction:column;padding:18px 20px;gap:16px;border-bottom:1px solid var(--line)}
+  nav.open{display:flex}.menu-btn{display:block}
+  section{padding:54px 0}
+}
+@media(max-width:560px){
+  header .wrap{gap:10px}.logo{font-size:17px;gap:8px}.logo svg{width:30px;height:30px}
+  header .btn{padding:8px 12px !important;font-size:13px}
+  .values{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr}
+  /* mobil: hurda kartları ikili, çıkma ürünler 3'lü kolaj */
+  .g4{grid-template-columns:1fr 1fr;gap:10px}
+  .metal img{height:92px}.metal-body{padding:10px 12px 12px}.metal h3{font-size:15px;margin-bottom:3px}.metal p{font-size:12px;line-height:1.4}
+  .checks{gap:8px}.checks li{padding:10px 12px;font-size:12px}.checks b{font-size:13.5px}
+  .pgrid{grid-template-columns:repeat(3,1fr);gap:6px}
+  .prod{border:0;border-radius:8px;aspect-ratio:1}
+  .prod-img{height:100%}
+  .prod-body{position:absolute;inset:auto 0 0 0;padding:22px 6px 6px;background:linear-gradient(transparent,#000d);gap:0}
+  .prod-body h3{font-size:11.5px;line-height:1.2;color:#fff;text-align:center}
+  .prod .tag,.prod-body p,.prod-foot{display:none}
+  th:nth-child(2),td:nth-child(2){display:none}
+  .table-tools input{width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<div class="topbar"><div class="wrap">
+  <div>📍 İstanbul merkezli, Türkiye geneli hurda alımı</div>
+  <div>Haftanın 7 günü <b>07:00 – 20:00</b> · <span data-tel></span></div>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="logo">
+    <svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#c8622d"/><path d="M9 26V10h4v6h10v-6h4v16h-4v-6H13v6z" fill="#fff"/></svg>
+    <div>istanbul<span>hurdacı</span></div>
+  </a>
+  <nav id="nav">
+    <a href="#fiyatlar">Fiyatlar</a>
+    <a href="#hurda">Hurda</a>
+    <a href="#sokum">Söküm</a>
+    <a href="#cikma">2. El Çıkma</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="btn btn-p" data-tel-btn style="padding:10px 16px">📞 Hemen Ara</a>
+  <button class="menu-btn" aria-label="Menü" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Hurda alımı · Çıkma yapı malzemesi</div>
+    <h1>Hurdanız <em>değerinde</em>,<br>paranız <em>peşin</em>.</h1>
+    <p>Bakır, demir, alüminyum ve sarı hurdalarınızı güncel fiyattan alıyoruz. Hassas kantarla tartıyor, ödemeyi anında yapıyoruz.</p>
+    <div class="hero-cta">
+      <a href="#fiyatlar" class="btn btn-p">Güncel Fiyatları Gör</a>
+      <a class="btn btn-g" data-wa="Merhaba, hurda satmak istiyorum."><svg class="wa-ic" aria-hidden="true"><use href="#wa"/></svg>WhatsApp'tan Fiyat Al</a>
+    </div>
+    <div class="badges"><div>Hassas tartı</div><div>Nakit / havale ödeme</div><div>Güncel piyasa fiyatı</div></div>
+  </div>
+  <div class="ticker">
+    <h3>Bugünün öne çıkan fiyatları <small id="tickDate"></small></h3>
+    <ul id="ticker"></ul>
+    <a href="#fiyatlar">Tüm fiyat listesi →</a>
+  </div>
+</div></div>
+
+<section id="fiyatlar"><div class="wrap">
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">Fiyat listesi</div>
+      <h2>Güncel hurda alım fiyatları</h2>
+      <p class="sub">Fiyatlar piyasaya göre her gün güncellenir. Miktar ve temizlik durumuna göre kesin fiyat için bizi arayın.</p>
+    </div>
+    <div class="chips" id="priceChips"></div>
+  </div>
+  <div class="price-layout">
+    <div class="table-card">
+      <div class="table-tools">
+        <input id="search" type="search" placeholder="Hurda ara… (örn. bakır)">
+        <div class="updated">Son güncelleme: <b id="updated"></b></div>
+      </div>
+      <table>
+        <thead><tr><th>Hurda cinsi</th><th>Birim</th><th>Alım fiyatı</th></tr></thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+      <div class="note">* Fiyatlar bilgilendirme amaçlıdır; tonajlı alımlarda özel fiyat verilir. Bakır, sarı ve alüminyum fiyatları küresel metal borsası ile dolar kuruna göre otomatik güncellenir.</div>
+    </div>
+    <aside class="calc">
+      <h3>Hurdam ne eder?</h3>
+      <p>Cinsini ve miktarını gir, tahmini tutarı gör.</p>
+      <label for="cSel">Hurda cinsi</label>
+      <select id="cSel"></select>
+      <label for="cQty">Miktar (<span id="cUnit">kg</span>)</label>
+      <input id="cQty" type="number" min="0" step="0.1" value="10">
+      <div class="result"><small>Tahmini tutar</small><b id="cRes">₺0</b></div>
+      <a class="btn btn-w" id="cWa"><svg class="wa-ic" aria-hidden="true"><use href="#wa"/></svg>Bu hurda için teklif al</a>
+    </aside>
+  </div>
+</div></section>
+
+<section id="hurda" class="dark"><div class="wrap">
+  <div class="eyebrow">Ne alıyoruz</div>
+  <h2>Hurda çeşitleri</h2>
+  <p class="sub">Evden, iş yerinden, fabrikadan, şantiyeden; her tür metal hurdayı alıyoruz.</p>
+  <div class="grid g4">
+    <div class="metal"><img src="images/hurda-bakir.jpg" alt="Bakır hurdası" loading="lazy"><div class="metal-body"><h3>Bakır</h3><p>Soyma, kırkambar, lama bakır, kablo, boru ve motor sargıları.</p></div></div>
+    <div class="metal"><img src="images/hurda-demir.jpg" alt="Demir hurdası" loading="lazy"><div class="metal-body"><h3>Demir</h3><p>DKP, inşaat demiri, profil, sac ve karışık demir hurdası.</p></div></div>
+    <div class="metal"><img src="images/hurda-aluminyum.jpg" alt="Alüminyum hurdası" loading="lazy"><div class="metal-body"><h3>Alüminyum</h3><p>Profil, doğrama, karter, jant, levha ve talaş alüminyum.</p></div></div>
+    <div class="metal"><img src="images/hurda-sari.jpg" alt="Sarı (Pirinç) hurdası" loading="lazy"><div class="metal-body"><h3>Sarı (Pirinç)</h3><p>Musluk, batarya, vana, rakor ve pirinç talaşı.</p></div></div>
+  </div>
+</div></section>
+
+<section id="sokum" class="dark" style="background:var(--ink)"><div class="wrap split">
+  <img src="images/sokum.jpg" alt="Oksijen kaynağıyla çelik kiriş kesimi" loading="lazy">
+  <div>
+    <div class="eyebrow">Söküm</div>
+    <h2>Söküm işleri</h2>
+    <p class="sub">Fabrika, depo, şantiye ve binalarda söküm yapıyor; çıkan hurdayı ve malzemeyi yerinden alıyoruz. Büyük işlerde şehir dışına da geliyoruz.</p>
+    <ul class="checks">
+      <li><b>Fabrika ve tesis sökümü</b>Makine, hat, tank ve tesisat sökümü.</li>
+      <li><b>Çelik konstrüksiyon</b>Çatı, hangar, sundurma ve çelik yapı kesimi.</li>
+      <li><b>Bina içi söküm</b>Kombi, petek, kapı, doğrama, parke ve dolap sökümü.</li>
+      <li><b>Kablo ve tesisat</b>Elektrik kablosu, bakır boru ve tesisat sökümü.</li>
+    </ul>
+    <p class="fine">Söküm işleri keşif sonrası fiyatlandırılır.</p>
+    <a class="btn btn-p" data-wa="Merhaba, söküm işi için keşif ve fiyat almak istiyorum."><svg class="wa-ic" aria-hidden="true"><use href="#wa"/></svg>Söküm için fiyat al</a>
+  </div>
+</div></section>
+
+<section id="cikma"><div class="wrap">
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">2. el · çıkma</div>
+      <h2>Çıkma yapı malzemeleri</h2>
+      <p class="sub">Tadilat ve yıkımlardan çıkan, kontrol edilmiş sağlam malzemeler. Hem alıyoruz hem satıyoruz.</p>
+    </div>
+    <div class="chips" id="prodChips"></div>
+  </div>
+  <div class="grid pgrid" id="prodGrid" style="margin-top:0"></div>
+</div></section>
+
+<section id="hakkimizda" style="padding-top:0"><div class="wrap split">
+  <div>
+    <div class="eyebrow">1982'den beri</div>
+    <h2>Hakkımızda</h2>
+    <p class="sub">1982 yılından bu yana Özçıtak ailesi olarak hurda metal sektöründe faaliyet gösteriyoruz. Gaziosmanpaşa'daki merkezimizden İstanbul geneline, kapsamlı projelerde ise Türkiye'nin dört bir yanına hizmet veriyoruz.</p>
+    <p class="sub">Bakır, demir, alüminyum ve sarı hurda alımının yanı sıra fabrika, tesis ve bina söküm işlerini üstleniyor; sökümden çıkan kombi, kapı, parke ve petek gibi yapı malzemelerini ikinci el olarak yeniden değerlendiriyoruz. Kırk yılı aşkın tecrübemizle doğru tartı, şeffaf fiyat ve zamanında ödeme ilkelerinden ödün vermeden çalışıyoruz.</p>
+    <div class="values">
+      <div><b>Doğru tartı</b>Hurdanız hassas kantarda tartılır.</div>
+      <div><b>Açık fiyat</b>Güncel fiyatlar sitede yazar.</div>
+      <div><b>Anında ödeme</b>Nakit ya da havale, bekletmeden.</div>
+    </div>
+  </div>
+  <img src="images/hakkimizda.jpg" alt="Hurda sahasında bakır kangallar" loading="lazy">
+</div></section>
+
+<section id="iletisim" class="dark"><div class="wrap">
+  <div class="eyebrow">İletişim</div>
+  <h2>Bize ulaşın</h2>
+  <p class="sub">Fiyat almak için arayın ya da WhatsApp'tan yazın.</p>
+  <div class="contact">
+    <ul class="info">
+      <li><span>📞</span><div><small>Telefon</small><b data-tel="satir"></b></div></li>
+      <li><span>✉️</span><div><small>E-posta</small><b id="eposta"></b></div></li>
+      <li><span>📍</span><div><small>Adres · haritada aç</small><b id="adres"></b></div></li>
+      <li><span>🕗</span><div><small>Çalışma saatleri</small><b>Her gün 07:00 – 20:00</b></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© <span id="yil"></span> İstanbul Hurdacı — Hurda alımı ve çıkma yapı malzemeleri</div>
+  <div>Fiyatlar bilgilendirme amaçlıdır.</div>
+</div></footer>
+
+<a class="fab" data-wa="Merhaba, hurda fiyatı almak istiyorum."><svg class="wa-ic" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+
+<script src="kuresel-fiyatlar.js"></script>
+<script>
+/* ============================================================
+   AYARLAR — burayı kendi bilgilerinle değiştir
+   ============================================================ */
+const AYAR = {
+  telefonlar: [                                    // sitede görünen numaralar
+    { ad: "Mehmet Çıtak", no: "0533 689 85 13" },
+    { ad: "Ferdi Çıtak",  no: "0544 561 84 16" }
+  ],
+  whatsapp: "905336898513",          // başında 90, boşluksuz
+  eposta: "ozcitakmetal@gmail.com",
+  adres: "Fevzi Çakmak Mah., 755. Sk. No:1, 34100 Gaziosmanpaşa/İstanbul",
+  harita: "https://maps.app.goo.gl/V4ciwwftLEA43KDq5",   // Google Haritalar bağlantısı
+  guncelleme: "27.12.2026"          // elle girilen fiyatların tarihi (canlı veri gelmezse görünür)
+};
+
+/* FİYATLAR (₺)
+   oto olan satırlar OTOMATİK hesaplanır:  "baz" metalin küresel fiyatı (₺/kg) × oran  → yuvarlanır
+     baz:  bakir, aluminyum (kuresel-fiyatlar.js içinde kursun, cinko, kalay, nikel de var)
+     oran: bizim alım fiyatımızın küresel fiyata oranı. 27.12.2026 fiyatlarından çıkarıldı:
+           soyma 500, kırkambar 450, kablo 150–300, sarı 300, alüminyum 90
+     Fiyatı kalıcı olarak değiştirmek için oranı değiştir:  yeni oran = istediğin fiyat ÷ o günkü küresel ₺/kg
+     oranMax varsa fiyat aralık olarak gösterilir (örn. ₺150 – ₺300).
+   Bu satırlardaki "fiyat", canlı veri alınamazsa gösterilen yedek değerdir.
+   oto olmayan satırlar (demir) elle güncellenir.
+   one: true olanlar ana sayfadaki öne çıkanlar kutusunda görünür. */
+const FIYATLAR = [
+  { ad: "Soyma Bakır",        kat: "Bakır",     birim: "kg", fiyat: 500, one: true, oto: { baz: "bakir", oran: 0.811 } },
+  { ad: "Kırkambar Bakır",    kat: "Bakır",     birim: "kg", fiyat: 450, oto: { baz: "bakir", oran: 0.730 } },
+  { ad: "Hurda Bakır Kablo",  kat: "Bakır",     birim: "kg", fiyat: 150, fiyatMax: 300, not: "değişkenlik gösterir", oto: { baz: "bakir", oran: 0.2433, oranMax: 0.4866 } },
+  { ad: "Sarı (Pirinç)",      kat: "Sarı",      birim: "kg", fiyat: 300, one: true, oto: { baz: "bakir", oran: 0.4866 } },
+  { ad: "Alüminyum",          kat: "Alüminyum", birim: "kg", fiyat: 90,  one: true, oto: { baz: "aluminyum", oran: 0.629 } },
+  { ad: "DKP Demir",          kat: "Demir",     birim: "kg", fiyat: 15,  one: true },
+  { ad: "Karışık Demir",      kat: "Demir",     birim: "kg", fiyat: 12 }
+];
+
+
+/* ÇIKMA ÜRÜNLER — sigdir: true yazarsan resim kırpılmadan tamamı gösterilir. fiyat alanına rakam ya da "Fiyat sorunuz" yazabilirsin.
+   Gerçek fotoğraf için dosyayı images klasörüne at, "resim" yolunu değiştir (örn. "images/kombi1.jpg") */
+const URUNLER = [
+  { ad: "Yoğuşmalı ve Hermetik Kombi", kat: "Kombi",  resim: "images/urun-kombi.jpg", acik: "Farklı marka ve modeller; bakımı yapılmış, test edilmiş, çalışır durumda.", fiyat: "Fiyat sorunuz" },
+  { ad: "Çelik Kapı",                 kat: "Kapı",   resim: "images/urun-kapi-celik.jpg", sigdir: true, acik: "İkinci el temiz çıkma çelik kapı.",  fiyat: "Fiyat sorunuz" },
+  { ad: "Amerikan Panel Oda Kapısı",  kat: "Kapı",   resim: "images/urun-kapi-panel.jpg", acik: "İkinci el temiz çıkma Amerikan panel kapı.",              fiyat: "Fiyat sorunuz" },
+  { ad: "Laminat Parke",              kat: "Parke",  resim: "images/urun-parke-laminat.jpg", acik: "2. el laminat parke.", fiyat: "Fiyat sorunuz" },
+  { ad: "Panel Radyatör (Petek)",     kat: "Petek",  resim: "images/urun-petek-panel.jpg", acik: "60'lık, farklı metrajlarda; basınç testi yapılmış.",     fiyat: "Fiyat sorunuz" },
+  { ad: "PVC Pencere & Doğrama",      kat: "Diğer",  resim: "images/urun-pencere-pvc.jpg", acik: "Çift camlı, kasalı çıkma pencereler.",                   fiyat: "Fiyat sorunuz" },
+  { ad: "Klima (Split)",              kat: "Diğer",  resim: "images/urun-klima.jpg", acik: "İç ve dış ünite takımı.",           fiyat: "Fiyat sorunuz" },
+  { ad: "Mutfak & Banyo Dolabı",      kat: "Diğer",  resim: "images/urun-dolap.jpg", acik: "İkinci el temiz çıkma mutfak ve banyo dolapları.", fiyat: "Fiyat sorunuz" },
+  { ad: "Endüstriyel Ürünler",        kat: "Endüstriyel", resim: "images/urun-endustriyel.jpg", acik: "İkinci el endüstriyel makine ve malzemeler.", fiyat: "Fiyat sorunuz" }
+];
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const tl = n => "₺" + n.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+const yuvarla = n => n >= 200 ? Math.round(n / 10) * 10 : Math.round(n / 5) * 5;   // 497 → 500, 88 → 90
+const fiyatYazi = f => f.fiyatMax ? tl(f.fiyat) + " – " + tl(f.fiyatMax) : tl(f.fiyat);
+const wa = msg => "https://wa.me/" + AYAR.whatsapp + "?text=" + encodeURIComponent(msg);
+
+// iletişim bilgilerini yerleştir
+const telHref = t => "tel:+9" + t.replace(/\D/g, "");
+document.querySelectorAll("[data-tel]").forEach(el => el.innerHTML = AYAR.telefonlar.map(t => `<a href="${telHref(t.no)}" style="white-space:nowrap">${t.ad}: ${t.no}</a>`).join(el.dataset.tel === "satir" ? "<br>" : " · "));
+document.querySelectorAll("[data-tel-btn]").forEach(a => a.href = telHref(AYAR.telefonlar[0].no));
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+$("#adres").innerHTML = `<a href="${AYAR.harita}" target="_blank" rel="noopener">${AYAR.adres}</a>`;
+$("#eposta").innerHTML = `<a href="mailto:${AYAR.eposta}">${AYAR.eposta}</a>`;
+$("#updated").textContent = AYAR.guncelleme;
+$("#tickDate").textContent = AYAR.guncelleme;
+$("#yil").textContent = new Date().getFullYear();
+
+// öne çıkanlar
+function drawTicker() {
+  $("#ticker").innerHTML = FIYATLAR.filter(f => f.one)
+  .map(f => `<li><span>${f.ad}</span><b>${fiyatYazi(f)} / ${f.birim}</b></li>`).join("");
+}
+drawTicker();
+
+// kategori çipleri (ortak)
+function chips(el, list, onPick) {
+  const cats = ["Tümü", ...new Set(list.map(x => x.kat))];
+  el.innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " on"}">${c}</button>`).join("");
+  el.onclick = e => {
+    if (!e.target.classList.contains("chip")) return;
+    el.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+    e.target.classList.add("on");
+    onPick(e.target.textContent);
+  };
+}
+
+// fiyat tablosu
+let pKat = "Tümü";
+function drawPrices() {
+  const q = $("#search").value.trim().toLocaleLowerCase("tr-TR");
+  const rows = FIYATLAR.filter(f => (pKat === "Tümü" || f.kat === pKat) &&
+    (f.ad + " " + f.kat).toLocaleLowerCase("tr-TR").includes(q));
+  $("#priceBody").innerHTML = rows.length
+    ? rows.map(f => `<tr><td><b>${f.ad}</b><span class="cat">${f.kat}${f.not ? " · " + f.not : ""}</span></td><td>${f.birim}</td><td class="fiyat">${fiyatYazi(f)} <small>/ ${f.birim}</small></td></tr>`).join("")
+    : `<tr><td colspan="3" style="text-align:center;color:var(--mute)">Sonuç bulunamadı. Listede olmayan hurdalar için bizi arayın.</td></tr>`;
+}
+chips($("#priceChips"), FIYATLAR, k => { pKat = k; drawPrices(); });
+$("#search").oninput = drawPrices;
+drawPrices();
+
+// hesaplayıcı
+$("#cSel").innerHTML = FIYATLAR.map((f, i) => `<option value="${i}">${f.ad}</option>`).join("");
+function calc() {
+  const f = FIYATLAR[$("#cSel").value], qty = Math.max(0, parseFloat($("#cQty").value) || 0);
+  $("#cUnit").textContent = f.birim;
+  $("#cRes").textContent = tl(Math.round(f.fiyat * qty)) + (f.fiyatMax ? " – " + tl(Math.round(f.fiyatMax * qty)) : "");
+  $("#cWa").href = wa(`Merhaba, ${qty} ${f.birim} ${f.ad} satmak istiyorum. Fiyat alabilir miyim?`);
+}
+$("#cSel").onchange = $("#cQty").oninput = calc;
+$("#cWa").target = "_blank"; $("#cWa").rel = "noopener";
+calc();
+
+// ---- OTOMATİK FİYAT ----
+// Küresel fiyatlar (USD/ton) kuresel-fiyatlar.js dosyasından gelir (fiyat-guncelle.js yazar).
+// Dolar kuru ve bakır tarayıcıdan canlı çekilir. Sonuç: küresel ₺/kg × oran, yuvarlanmış
+async function otoFiyat() {
+  try {
+    const kur = (await fetch("https://open.er-api.com/v6/latest/USD").then(r => r.json())).rates.TRY;
+    if (!(kur > 1 && kur < 10000)) throw new Error("beklenmeyen kur");
+    const tlKg = {};                                   // metal → küresel ₺/kg
+    const k = window.KURESEL;
+    if (k) for (const m in k.usdTon) tlKg[m] = k.usdTon[m] / 1000 * kur;
+    try {                                              // bakırı canlı borsadan al (olmazsa dosyadaki kalır)
+      const b = await fetch("https://api.gold-api.com/price/HG").then(r => r.json());
+      if (b.price > 0.5 && b.price < 100) tlKg.bakir = b.price * 2.20462 * kur;
+    } catch (e) {}
+    let degisti = false;
+    FIYATLAR.forEach(f => {
+      if (f.oto && tlKg[f.oto.baz]) {
+        f.fiyat = yuvarla(tlKg[f.oto.baz] * f.oto.oran);
+        if (f.oto.oranMax) f.fiyatMax = yuvarla(tlKg[f.oto.baz] * f.oto.oranMax);
+        degisti = true;
+      }
+    });
+    if (!degisti) return;
+    const simdi = new Date();
+    const etiket = simdi.toLocaleDateString("tr-TR") + " " + simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    $("#updated").textContent = etiket;
+    $("#tickDate").textContent = etiket;
+    drawTicker(); drawPrices(); calc();
+  } catch (e) { console.warn("Canlı fiyat alınamadı, yedek fiyatlar gösteriliyor:", e); }
+}
+otoFiyat();
+setInterval(otoFiyat, 15 * 60 * 1000);   // 15 dakikada bir yenile
+
+// çıkma ürünler
+function drawProds(k = "Tümü") {
+  $("#prodGrid").innerHTML = URUNLER.filter(u => k === "Tümü" || u.kat === k).map(u => `
+    <a class="prod" href="${wa("Merhaba, çıkma " + u.ad + " hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">
+      <div class="prod-img${u.sigdir ? " sigdir" : ""}"><img src="${u.resim}" alt="${u.ad}" loading="lazy"></div>
+      <div class="prod-body">
+        <span class="tag">${u.kat}</span>
+        <h3>${u.ad}</h3>
+        <p>${u.acik}</p>
+        <div class="prod-foot">${u.fiyat === "Fiyat sorunuz" ? "" : `<b>${u.fiyat}</b>`}<span>WhatsApp'tan sor →</span></div>
+      </div>
+    </a>`).join("");
+}
+chips($("#prodChips"), URUNLER, drawProds);
+drawProds();
+
+document.querySelectorAll("#nav a").forEach(a => a.onclick = () => $("#nav").classList.remove("open"));
+</script>
+</body>
+</html>

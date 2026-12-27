@@ -1,0 +1,28 @@
+# Her sabah küresel metal fiyatlarını çeker, değiştiyse siteyi günceller.
+name: Fiyat güncelle
+on:
+  schedule:
+    - cron: "30 5 * * *"   # her gün 08:30 (Türkiye saati)
+  workflow_dispatch:        # GitHub'da "Run workflow" ile elle de çalıştırılabilir
+permissions:
+  contents: write
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node fiyat-guncelle.js
+      - name: Değişiklik varsa kaydet
+        run: |
+          if git diff --quiet -- kuresel-fiyatlar.js; then
+            echo "Fiyat değişmedi."
+          else
+            git config user.name "fiyat-botu"
+            git config user.email "fiyat-botu@users.noreply.github.com"
+            git add kuresel-fiyatlar.js
+            git commit -m "Küresel fiyatlar güncellendi"
+            git push
+          fi
