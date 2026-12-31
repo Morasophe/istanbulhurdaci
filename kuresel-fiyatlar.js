@@ -1,13 +1,13 @@
 // Bu dosya fiyat-guncelle.js tarafından otomatik yazılır; elle değiştirme.
 window.KURESEL = {
-  "borsaTarihi": "29. December 2026",
-  "cekildi": "2026-12-30T13:02:02.941Z",
+  "borsaTarihi": "30. December 2026",
+  "cekildi": "2026-12-31T13:22:56.837Z",
   "usdTon": {
-    "bakir": 11926,
-    "kalay": 40050,
-    "kursun": 1879,
-    "cinko": 3696,
-    "aluminyum": 2560,
-    "nikel": 14625
+    "bakir": 11985,
+    "kalay": 39295,
+    "kursun": 1884,
+    "cinko": 3660,
+    "aluminyum": 2538,
+    "nikel": 14395
   }
 };
